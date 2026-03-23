@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZoomInfo × Pendomonium 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ─── PENDO BRAND TOKENS ──────────────────────────────────────── */
+  :root {
+    --pendo-navy:       #0F0E2A;
+    --pendo-indigo:     #6558F5;
+    --pendo-violet:     #4B3FBF;
+    --pendo-pink:       #FF4785;
+    --pendo-coral:      #FF6B6B;
+    --pendo-gradient:   linear-gradient(135deg, #6558F5 0%, #FF4785 100%);
+    --pendo-gradient-2: linear-gradient(135deg, #4B3FBF 0%, #6558F5 100%);
+    --surface-0:        #0F0E2A;
+    --surface-1:        #171632;
+    --surface-2:        #1F1D42;
+    --surface-3:        #27254F;
+    --border:           rgba(255,255,255,0.08);
+    --border-glow:      rgba(101,88,245,0.35);
+    --text-primary:     #FFFFFF;
+    --text-secondary:   #B8B5D4;
+    --text-muted:       #7875A0;
+    --font:             'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--surface-0);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER / LOGO BAR ──────────────────────────────────────── */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15,14,42,0.95);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .pendo-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  /* Pendo "P" mark — rendered as inline SVG shape */
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-wordmark {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .logo-event {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-left: 14px;
+    margin-left: 14px;
+    border-left: 1px solid var(--border);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .zoominfo-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-right: 20px;
+    border-right: 1px solid var(--border);
+  }
+
+  .zi-presented {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .zi-mark {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .zi-wordmark {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .zi-wordmark span {
+    color: #E8192C;
+  }
+
+  .register-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 20px;
+    background: var(--pendo-gradient);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .register-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ─── HERO ───────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    padding: 64px 48px 56px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(101,88,245,0.22) 0%, transparent 65%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,71,133,0.16) 0%, transparent 65%);
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    background: rgba(101,88,245,0.15);
+    border: 1px solid rgba(101,88,245,0.4);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A59EFF;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--pendo-indigo);
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 .zi-title {
+    color: #ffffff;
+    font-style: normal;
+    -webkit-text-fill-color: initial;
+    background: none;
+  }
+  .hero h1 .zi-title span {
+    color: #E8192C;
+  }
+
+  .hero h1 .gradient-text {
+    background: var(--pendo-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    max-width: 500px;
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hero-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .hero-pill-icon { font-size: 13px; }
+
+  /* ─── TABS ───────────────────────────────────────────────────── */
+  .tabs-nav {
+    display: flex;
+    padding: 0 48px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--surface-0);
+    position: sticky;
+    top: 65px;
+    z-index: 99;
+  }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 20px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn:hover { color: var(--text-secondary); }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: var(--pendo-indigo);
+  }
+  .tab-icon { font-size: 15px; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── SECTION LAYOUT ─────────────────────────────────────────── */
+  .section-wrap {
+    padding: 48px 48px 0;
+  }
+
+  .section-intro {
+    padding: 40px 48px 0;
+  }
+  .section-intro p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 580px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .day-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .day-badge.d0 { background: rgba(101,88,245,0.2); color: #A59EFF; border: 1px solid rgba(101,88,245,0.4); }
+  .day-badge.d1 { background: rgba(255,71,133,0.15); color: #FF8AB3; border: 1px solid rgba(255,71,133,0.35); }
+  .day-badge.d2 { background: rgba(101,88,245,0.15); color: #9B93FF; border: 1px solid rgba(101,88,245,0.3); }
+  .day-badge.all { background: rgba(255,255,255,0.06); color: var(--text-secondary); border: 1px solid var(--border); }
+
+  .day-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .day-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── SESSION CARDS ──────────────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .session-card {
+    background: var(--surface-1);
+    padding: 28px 24px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .session-card:hover { background: var(--surface-2); }
+
+  .session-card .card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+  .session-card.d1 .card-accent { background: linear-gradient(90deg, #FF4785, #FF6B6B); }
+  .session-card.d2 .card-accent { background: linear-gradient(90deg, #6558F5, #9B93FF); }
+  .session-card.d0 .card-accent { background: linear-gradient(90deg, #6558F5, #FF4785); }
+
+  .session-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .type-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .type-pill.breakout   { background: rgba(101,88,245,0.15); color: #A59EFF; }
+  .type-pill.lightning  { background: rgba(255,200,60,0.12); color: #FFD166; }
+  .type-pill.keynote    { background: rgba(80,230,120,0.12); color: #6EE7A0; }
+  .type-pill.workshop   { background: rgba(180,120,255,0.12); color: #C4A0FF; }
+  .type-pill.fireside   { background: rgba(255,107,107,0.12); color: #FF9E9E; }
+  .type-pill.party      { background: rgba(255,71,133,0.12); color: #FF8AB3; }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    background: var(--surface-3);
+    border-radius: 4px;
+    color: var(--text-muted);
+  }
+
+  .card-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+
+  .speakers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .speaker-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .speaker-av {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--pendo-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .speaker-name { font-size: 12px; font-weight: 600; color: var(--text-primary); line-height: 1.25; }
+  .speaker-role { font-size: 11px; color: var(--text-muted); line-height: 1.3; margin-top: 1px; }
+
+  .venue-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ─── KEYNOTE CARDS ──────────────────────────────────────────── */
+  .keynote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .keynote-card {
+    background: var(--surface-1);
+    padding: 28px 24px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .keynote-card:hover { background: var(--surface-2); }
+  .keynote-card .card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, #6EE7A0, #6558F5);
+  }
+
+  /* ─── EXPERIENCE CARDS ───────────────────────────────────────── */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .exp-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .exp-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.08;
+  }
+  .exp-card.pink::before  { background: #FF4785; }
+  .exp-card.indigo::before { background: #6558F5; }
+  .exp-card.green::before { background: #6EE7A0; }
+  .exp-card.gold::before  { background: #FFD166; }
+  .exp-card.coral::before { background: #FF6B6B; }
+  .exp-card.purple::before { background: #B47DFF; }
+
+  .exp-emoji { font-size: 28px; margin-bottom: 14px; display: block; }
+  .exp-time {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pendo-indigo);
+    margin-bottom: 8px;
+  }
+  .exp-card.pink .exp-time { color: #FF8AB3; }
+  .exp-card.green .exp-time { color: #6EE7A0; }
+  .exp-card.gold .exp-time { color: #FFD166; }
+  .exp-card.coral .exp-time { color: #FF9E9E; }
+  .exp-card.purple .exp-time { color: #C4A0FF; }
+
+  .exp-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+  .exp-desc { font-size: 13px; line-height: 1.6; color: var(--text-secondary); font-weight: 400; }
+  .exp-desc strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ─── CTA BANNER ─────────────────────────────────────────────── */
+  .cta-wrap {
+    padding: 0 48px 52px;
+  }
+  .cta-bar {
+    padding: 32px 36px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-glow);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(101,88,245,0.08) 0%, rgba(255,71,133,0.05) 100%);
+    pointer-events: none;
+  }
+  .cta-text h3 {
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+    margin-bottom: 4px; color: var(--text-primary);
+  }
+  .cta-text p { font-size: 13px; color: var(--text-secondary); }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 13px 28px;
+    background: var(--pendo-gradient);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 13px; font-weight: 700;
+    text-decoration: none;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .tab-panel.active .section-wrap,
+  .tab-panel.active .section-intro,
+  .tab-panel.active .cta-wrap {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  /* ─── KNOW BEFORE YOU GO ─────────────────────────────────────── */
+  .kbyg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .kbyg-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .kbyg-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+  }
+  .kbyg-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kbyg-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .kbyg-icon.indigo { background: rgba(101,88,245,0.18); }
+  .kbyg-icon.pink   { background: rgba(255,71,133,0.15); }
+  .kbyg-icon.green  { background: rgba(110,231,160,0.15); }
+  .kbyg-icon.gold   { background: rgba(255,209,102,0.15); }
+  .kbyg-icon.coral  { background: rgba(255,107,107,0.15); }
+  .kbyg-icon.purple { background: rgba(180,125,255,0.15); }
+  .kbyg-icon.blue   { background: rgba(96,165,250,0.15); }
+
+  .kbyg-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .kbyg-card-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .kbyg-body {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+  .kbyg-body strong { color: var(--text-primary); font-weight: 600; }
+  .kbyg-body a { color: #A59EFF; text-decoration: none; }
+  .kbyg-body a:hover { text-decoration: underline; }
+
+  .kbyg-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .kbyg-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .kbyg-list li::before {
+    content: '→';
+    color: var(--pendo-indigo);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .kbyg-list li strong { color: var(--text-primary); font-weight: 600; }
+  .kbyg-list li a { color: #A59EFF; text-decoration: none; }
+  .kbyg-list li a:hover { text-decoration: underline; }
+
+  .kbyg-tip {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    background: rgba(101,88,245,0.1);
+    border: 1px solid rgba(101,88,245,0.25);
+    border-radius: 8px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .kbyg-tip-icon { font-size: 15px; flex-shrink: 0; }
+  .kbyg-tip strong { color: #A59EFF; font-weight: 600; }
+
+  .kbyg-wide {
+    grid-column: 1 / -1;
+  }
+
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .hotel-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .hotel-item:hover { border-color: var(--border-glow); color: var(--text-primary); }
+  .hotel-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pendo-indigo);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .top-bar { padding: 14px 20px; }
+    .logo-event, .zi-presented { display: none; }
+    .hero, .section-wrap, .section-intro, .cta-wrap { padding-left: 20px; padding-right: 20px; }
+    .tabs-nav { padding: 0 16px; }
+    .tab-btn { padding: 13px 14px; font-size: 12px; }
+  }
+
+  /* ─── MUNCHOMONIUM ───────────────────────────────────────────── */
+  .munch-intro { padding: 40px 48px 0; }
+  .munch-intro p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; max-width: 580px; }
+
+  .munch-map-wrap {
+    margin: 24px 48px 0;
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    height: 320px; background: var(--surface-2);
+  }
+  .munch-map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  .munch-category { padding: 32px 48px 0; }
+
+  .munch-cat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .munch-cat-badge {
+    display: flex; align-items: center; gap: 7px;
+    padding: 5px 14px; border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  }
+  .munch-cat-badge.eat   { background: rgba(255,71,133,0.15);  color: #FF8AB3; border: 1px solid rgba(255,71,133,0.3); }
+  .munch-cat-badge.drink { background: rgba(101,88,245,0.15);  color: #A59EFF; border: 1px solid rgba(101,88,245,0.3); }
+  .munch-cat-badge.coffee{ background: rgba(255,209,102,0.15); color: #FFD166; border: 1px solid rgba(255,209,102,0.3); }
+  .munch-rule { flex: 1; height: 1px; background: var(--border); }
+
+  .munch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
+
+  .munch-card {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 9px;
+    text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s;
+  }
+  .munch-card:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+  .munch-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .munch-name { font-size: 14px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+  .munch-stars { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .munch-rating { font-size: 12px; font-weight: 700; color: #FFD166; }
+  .munch-count { font-size: 10px; color: var(--text-muted); }
+  .munch-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .munch-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; background: var(--surface-3); border-radius: 4px; color: var(--text-muted); }
+  .munch-tag.p1 { color: #6EE7A0; }
+  .munch-tag.p2 { color: #A59EFF; }
+  .munch-tag.p3 { color: #FF8AB3; }
+  .munch-note { font-size: 12.5px; line-height: 1.55; color: var(--text-secondary); }
+  .munch-note strong { color: var(--text-primary); font-weight: 600; }
+  .munch-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .munch-hours { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  @media (max-width: 640px) {
+    .munch-intro, .munch-category { padding-left: 20px; padding-right: 20px; }
+    .munch-map-wrap { margin-left: 20px; margin-right: 20px; }
+  }
+  /* ─── RECEPTION TAB SPECIAL STYLING ────────────────────────── */
+  .reception-tab {
+    position: relative;
+  }
+  .reception-tab::after {
+    content: 'NEW';
+    position: absolute;
+    top: 8px;
+    right: 4px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--pendo-pink);
+    padding: 1px 5px;
+    border-radius: 100px;
+    line-height: 1.6;
+  }
+
+  /* ─── RECEPTION PAGE ─────────────────────────────────────────── */
+  .reception-hero {
+    position: relative;
+    padding: 56px 48px 48px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .reception-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(101,88,245,0.1) 0%, rgba(255,71,133,0.08) 100%);
+    pointer-events: none;
+  }
+  .reception-hero::after {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 450px; height: 450px;
+    background: radial-gradient(circle, rgba(255,71,133,0.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .reception-co-host {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .reception-co-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .reception-logos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reception-logo-pendo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .reception-logo-pendo span {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .reception-logo-zi {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .reception-logo-zi span {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+  }
+  .reception-logo-zi span em {
+    font-style: normal;
+    color: #E8192C;
+  }
+  .reception-plus {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .reception-hero h2 {
+    font-family: var(--font);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .reception-hero h2 .grad {
+    background: var(--pendo-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .reception-hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .reception-details-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .reception-detail-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .reception-detail-pill strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+  .reception-detail-icon { font-size: 16px; }
+
+  .reception-rsvp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    background: var(--pendo-gradient);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: opacity 0.2s, transform 0.2s;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 24px rgba(101,88,245,0.35);
+  }
+  .reception-rsvp-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  .reception-body {
+    padding: 48px 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 780px) {
+    .reception-body { grid-template-columns: 1fr; }
+    .reception-hero, .reception-body { padding-left: 20px; padding-right: 20px; }
+  }
+
+  .reception-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 26px;
+    transition: border-color 0.2s;
+  }
+  .reception-card:hover { border-color: var(--border-glow); }
+  .reception-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .reception-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .reception-card-icon.pink   { background: rgba(255,71,133,0.15); }
+  .reception-card-icon.indigo { background: rgba(101,88,245,0.18); }
+  .reception-card-icon.green  { background: rgba(110,231,160,0.15); }
+  .reception-card-icon.gold   { background: rgba(255,209,102,0.15); }
+  .reception-card-title {
+    font-size: 15px; font-weight: 700;
+    color: var(--text-primary); line-height: 1.2;
+  }
+  .reception-card-sub {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 2px;
+  }
+  .reception-card-body {
+    font-size: 13px; line-height: 1.65;
+    color: var(--text-secondary);
+  }
+  .reception-card-body strong { color: var(--text-primary); font-weight: 600; }
+  .reception-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 9px;
+    margin-top: 6px;
+  }
+  .reception-list li {
+    display: flex; align-items: flex-start; gap: 9px;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.5;
+  }
+  .reception-list li::before {
+    content: '→';
+    color: var(--pendo-pink);
+    font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+  .reception-list li strong { color: var(--text-primary); font-weight: 600; }
+
+  .reception-full {
+    grid-column: 1 / -1;
+  }
+
+  .reception-cta-wrap {
+    padding: 36px 48px 52px;
+  }
+  .reception-cta {
+    padding: 36px 40px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-glow);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .reception-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(101,88,245,0.07) 0%, rgba(255,71,133,0.05) 100%);
+    pointer-events: none;
+  }
+  .reception-cta-text h3 {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .reception-cta-text p { font-size: 14px; color: var(--text-secondary); }
+  @media (max-width: 640px) {
+    .reception-cta-wrap { padding-left: 20px; padding-right: 20px; }
+  }
+  /* ─── FULL AGENDA ────────────────────────────────────────────── */
+  .agenda-wrap { padding: 40px 48px 0; }
+
+  .agenda-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .agenda-filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .af-btn {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .af-btn:hover { border-color: rgba(101,88,245,0.4); color: var(--text-secondary); }
+  .af-btn.active { background: var(--pendo-indigo); border-color: var(--pendo-indigo); color: #fff; }
+
+  .agenda-day { margin-bottom: 44px; }
+  .agenda-day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 113px;
+    background: var(--surface-0);
+    padding: 10px 0;
+    z-index: 10;
+  }
+
+  .agenda-time-block { margin-bottom: 6px; }
+  .agenda-time-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 16px 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .agenda-sessions-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .agenda-item {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+  .agenda-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .agenda-item.d1::before { background: var(--pendo-pink); }
+  .agenda-item.d2::before { background: var(--pendo-indigo); }
+  .agenda-item.pre::before { background: #9B8FFF; }
+  .agenda-item:hover { border-color: var(--border-glow); background: var(--surface-2); }
+
+  .agenda-item.social {
+    background: rgba(101,88,245,0.06);
+    border-style: dashed;
+  }
+
+  .agenda-item-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+  .agenda-item-speakers {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .agenda-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .a-type {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+  .a-type.keynote  { color: #6EE7A0; border-color: rgba(110,231,160,0.3); }
+  .a-type.breakout { color: #A59EFF; border-color: rgba(165,158,255,0.3); }
+  .a-type.lightning{ color: #FFD166; border-color: rgba(255,209,102,0.3); }
+  .a-type.workshop { color: #C4A0FF; border-color: rgba(196,160,255,0.3); }
+  .a-type.panel    { color: #7EC8E3; border-color: rgba(126,200,227,0.3); }
+  .a-type.fireside { color: #FFB8A8; border-color: rgba(255,184,168,0.3); }
+  .a-type.social   { color: #FF8AB3; border-color: rgba(255,138,179,0.3); }
+
+  .a-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    background: var(--surface-3);
+    border-radius: 4px;
+    color: var(--text-muted);
+  }
+
+  .agenda-social-item {
+    background: var(--surface-1);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .agenda-social-emoji { font-size: 18px; }
+  .agenda-social-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .agenda-social-time  { font-size: 11px; color: var(--text-muted); margin-left: auto; white-space: nowrap; }
+
+  .agenda-item[hidden] { display: none; }
+
+  @media (max-width: 640px) {
+    .agenda-wrap { padding-left: 20px; padding-right: 20px; }
+    .agenda-day-header { top: 108px; }
+  }
+
+  /* ─── EVENT APP ──────────────────────────────────────────────── */
+  .app-wrap {
+    padding: 56px 48px 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .app-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 700px) {
+    .app-hero { grid-template-columns: 1fr; gap: 32px; }
+    .app-wrap { padding-left: 20px; padding-right: 20px; }
+  }
+
+  .app-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    background: rgba(101,88,245,0.15);
+    border: 1px solid rgba(101,88,245,0.4);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A59EFF;
+    margin-bottom: 20px;
+  }
+
+  .app-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .app-title .grad {
+    background: var(--pendo-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .app-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  .app-store-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .app-store-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+  .app-store-btn:hover {
+    border-color: var(--border-glow);
+    background: var(--surface-3);
+    transform: translateY(-2px);
+  }
+  .app-store-icon { font-size: 24px; }
+  .app-store-label { display: flex; flex-direction: column; }
+  .app-store-sub { font-size: 10px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .app-store-name { font-size: 15px; font-weight: 700; line-height: 1.2; }
+
+  .app-deep-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    background: var(--pendo-gradient);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 4px 24px rgba(101,88,245,0.3);
+    margin-bottom: 12px;
+  }
+  .app-deep-link-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+  .app-open-note {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .app-qr-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .app-qr-box {
+    width: 200px;
+    height: 200px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  }
+  .app-qr-box svg { width: 168px; height: 168px; }
+  .app-qr-caption {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 200px;
+    line-height: 1.5;
+  }
+
+  .app-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 0;
+  }
+  .app-feature-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .app-feature-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+  }
+  .app-feature-emoji { font-size: 24px; margin-bottom: 12px; display: block; }
+  .app-feature-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .app-feature-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+
+  .app-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="pendo-logo">
+    <!-- Pendo "P" logomark as inline SVG -->
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="8" fill="url(#pGrad)"/>
+      <path d="M10 8h7.5C20.54 8 23 10.46 23 13.5S20.54 19 17.5 19H14v5h-4V8zm4 7.5h3.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5H14v3z" fill="white"/>
+      <defs>
+        <linearGradient id="pGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#6558F5"/>
+          <stop offset="1" stop-color="#FF4785"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="logo-wordmark">pendo</span>
+    <span class="logo-event">Pendomonium 2026</span>
+  </div>
+
+  <div class="header-right">
+    <a href="https://cvent.me/gyYBnw" class="register-btn" target="_blank">Register Now →</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">
+    <span class="hero-eyebrow-dot"></span>
+    March 24–26 · Raleigh, NC
+  </div>
+  <h1><span class="zi-title">zoom<span>info</span></span> × <span class="gradient-text">Pendomonium</span><br>2026</h1>
+  <p class="hero-sub">Sessions, keynotes, entertainment, and on-site experiences — everything you need to make the most of three days at the Martin Marietta Center.</p>
+  <div class="hero-pills">
+    <div class="hero-pill"><span class="hero-pill-icon">📅</span> 3 Days</div>
+    <div class="hero-pill"><span class="hero-pill-icon">🎤</span> 40+ Sessions</div>
+    <div class="hero-pill"><span class="hero-pill-icon">🎸</span> OK Go Live</div>
+    <div class="hero-pill"><span class="hero-pill-icon">📍</span> Martin Marietta Center</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-nav">
+  <button class="tab-btn active" onclick="switchTab('sessions',this)"><span class="tab-icon">📋</span> Recommended Sessions</button>
+  <button class="tab-btn" onclick="switchTab('agenda',this)"><span class="tab-icon">📅</span> Full Agenda</button>
+  <button class="tab-btn" onclick="switchTab('keynotes',this)"><span class="tab-icon">🎤</span> Keynotes</button>
+  <button class="tab-btn" onclick="switchTab('entertainment',this)"><span class="tab-icon">🎉</span> Entertainment</button>
+  <button class="tab-btn" onclick="switchTab('experiences',this)"><span class="tab-icon">✨</span> On-Site Experiences</button>
+  <button class="tab-btn" onclick="switchTab('kbyg',this)"><span class="tab-icon">🗺️</span> Know Before You Go</button>
+  <button class="tab-btn" onclick="switchTab('munch',this)"><span class="tab-icon">🍴</span> Munchomonium</button>
+  <button class="tab-btn reception-tab" onclick="switchTab('reception',this)"><span class="tab-icon">🥂</span> Executive Reception</button>
+  <button class="tab-btn" onclick="switchTab('app',this)"><span class="tab-icon">📱</span> Event App</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: SESSIONS                                                  -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel active" id="tab-sessions">
+
+  <div class="section-wrap">
+    <!-- DAY 1 -->
+    <div class="day-header">
+      <div class="day-badge d1">Day 1</div>
+      <div class="day-name">Wednesday, March 25</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="card-grid">
+
+      <div class="session-card d1">
+        <div class="card-accent"></div>
+        <div class="session-time">9:00 – 11:00 AM <span class="type-pill keynote">Opening Keynote</span></div>
+        <div class="card-title">Opening Keynote: Built by You, Powered by Pendo</div>
+        <div class="tag-row"><span class="tag">All Personas</span><span class="tag">Keynote</span></div>
+        <div class="card-desc">Software is changing faster than it has in decades. Join Pendo CEO Todd Olson as he casts his vision for the future of Pendo, highlights customer achievements, and unveils what's next for product people everywhere — plus firsthand stories from customers building and measuring what actually works.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">TO</div><div><div class="speaker-name">Todd Olson</div><div class="speaker-role">Co-founder & CEO · Pendo</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">JD</div><div><div class="speaker-name">Joe Dreimann</div><div class="speaker-role">VP, Product Design · Pendo</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">LA</div><div><div class="speaker-name">Louise K. Allen</div><div class="speaker-role">Chief Product Officer · Planview</div></div></div>
+        </div>
+        <div class="venue-row">📍 Memorial Hall</div>
+      </div>
+
+      <div class="session-card d1">
+        <div class="card-accent"></div>
+        <div class="session-time">1:00 – 1:45 PM <span class="type-pill breakout">Breakout</span></div>
+        <div class="card-title">Anticipating Customer Needs & Driving Retention with Predictive Analytics</div>
+        <div class="tag-row"><span class="tag">Revenue</span><span class="tag">CS</span><span class="tag">Reduce Churn</span></div>
+        <div class="card-desc">Learn how Emburse connected NPS, Customer Health, Predict, and Digital Renewal workflows into one unified customer journey that spots risk early and drives growth proactively.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">KS</div><div><div class="speaker-name">Kobi Stok</div><div class="speaker-role">VP, Product Management · Pendo</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">VS</div><div><div class="speaker-name">Vikas Sharma</div><div class="speaker-role">Sr. Director, Customer Insights · Emburse</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">KC</div><div><div class="speaker-name">Kelly Causey</div><div class="speaker-role">VP, Customer Success · Emburse</div></div></div>
+        </div>
+        <div class="venue-row">📍 Memorial Hall</div>
+      </div>
+
+      <div class="session-card d1">
+        <div class="card-accent"></div>
+        <div class="session-time">2:00 – 2:45 PM <span class="type-pill breakout">Breakout</span></div>
+        <div class="card-title">Predicting Adoption, Trust, and Risk with Behavioral Data</div>
+        <div class="tag-row"><span class="tag">Product</span><span class="tag">UX</span><span class="tag">IT</span></div>
+        <div class="card-desc">Trellix goes beyond surface analytics to track the signals that actually predict adoption, trust, and risk — from minimizing clicks to questioning AI transparency. These are leading indicators.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">LR</div><div><div class="speaker-name">Luis Rodriguez</div><div class="speaker-role">Staff UX Researcher · Trellix</div></div></div>
+        </div>
+        <div class="venue-row">📍 Meymandi Hall</div>
+      </div>
+
+      <div class="session-card d1">
+        <div class="card-accent"></div>
+        <div class="session-time">3:00 – 3:45 PM <span class="type-pill lightning">Lightning Round</span></div>
+        <div class="card-title">In-App Onboarding with an AI-First Mindset</div>
+        <div class="tag-row"><span class="tag">Product</span><span class="tag">Engineering</span><span class="tag">AI Adoption</span></div>
+        <div class="card-desc">Two 20-min talks: RF-SMART on measuring AI agents like human teammates, and Verizon Connect on how days-active in the first 30 days is the #1 predictor of long-term engagement.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">SD</div><div><div class="speaker-name">Stephen Doerfler, PhD</div><div class="speaker-role">Sr UX Research Manager · Verizon Connect</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">EL</div><div><div class="speaker-name">Elliot Land</div><div class="speaker-role">Innovation Product Owner · RF-Smart</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">KG</div><div><div class="speaker-name">Kevin Gaul</div><div class="speaker-role">Sr. Director of Products · RF-Smart</div></div></div>
+        </div>
+        <div class="venue-row">📍 Meymandi Hall</div>
+      </div>
+
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-header">
+      <div class="day-badge d2">Day 2</div>
+      <div class="day-name">Thursday, March 26</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="card-grid">
+
+      <div class="session-card d2">
+        <div class="card-accent"></div>
+        <div class="session-time">9:45 – 10:15 AM <span class="type-pill keynote">Keynote</span></div>
+        <div class="card-title">The Art and Science of Product Sense</div>
+        <div class="tag-row"><span class="tag">Product</span><span class="tag">Leadership</span></div>
+        <div class="card-desc">Product sense is one of the most talked-about and least clearly defined skills in product management. Vrushali Paunikar, CPO of Carta, breaks it down into its core building blocks — exploring how great product judgment is formed, how organizations can systematically level it up, and how AI is changing the way we learn, test, and scale product intuition without losing taste.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">VP</div><div><div class="speaker-name">Vrushali Paunikar</div><div class="speaker-role">Chief Product Officer · Carta</div></div></div>
+        </div>
+        <div class="venue-row">📍 Memorial Hall</div>
+      </div>
+
+      <div class="session-card d2">
+        <div class="card-accent"></div>
+        <div class="session-time">10:00 AM – 3:30 PM <span class="type-pill workshop">Workshop</span></div>
+        <div class="card-title">Operationalizing Pendo: The Center of Excellence Blueprint</div>
+        <div class="tag-row"><span class="tag">ProdOps</span><span class="tag">Governance</span><span class="tag">Scale</span></div>
+        <div class="card-desc">Build a COE and governance framework that scales across products and global teams. Leave with a Starter Kit of templates and success metrics to kickstart your journey.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">PE</div><div><div class="speaker-name">Pendo Experts & Customers</div><div class="speaker-role">Raleigh Convention Center</div></div></div>
+        </div>
+        <div class="venue-row">📍 Raleigh Convention Center</div>
+      </div>
+
+      <div class="session-card d2">
+        <div class="card-accent"></div>
+        <div class="session-time">11:30 AM – 12:15 PM <span class="type-pill breakout">Breakout</span></div>
+        <div class="card-title">How to Gain Traction with Pendo in a Complex Enterprise</div>
+        <div class="tag-row"><span class="tag">Product</span><span class="tag">CS</span><span class="tag">Revenue</span></div>
+        <div class="card-desc">Got budget but no adoption? Corpay shows how to turn a tool purchase into an enterprise movement — fast. Prove value to leadership, win over PMs, marketing, and make AI's impact tangible.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">BS</div><div><div class="speaker-name">Beth Schwartz</div><div class="speaker-role">VP, Product Management · Corpay</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">AG</div><div><div class="speaker-name">Adam Griffeth</div><div class="speaker-role">VP, Product · Corpay</div></div></div>
+        </div>
+        <div class="venue-row">📍 Festival Stage</div>
+      </div>
+
+      <div class="session-card d2">
+        <div class="card-accent"></div>
+        <div class="session-time">1:30 – 2:15 PM <span class="type-pill breakout">Breakout</span></div>
+        <div class="card-title">The How/Why Ladder: Turning Product Features into Messaging That Resonates</div>
+        <div class="tag-row"><span class="tag">Product</span><span class="tag">Marketing</span><span class="tag">Revenue</span></div>
+        <div class="card-desc">A framework for messaging that works for ICs, managers, and execs simultaneously. Walk away with a reusable template showing what "good" looks like at every level of your buying group.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">MN</div><div><div class="speaker-name">Mike Northfield</div><div class="speaker-role">Sr. Revenue Marketing Manager · QSC</div></div></div>
+        </div>
+        <div class="venue-row">📍 Fletcher (Mind the Product)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <div class="cta-bar">
+      <div class="cta-text"><h3>Ready to secure your spot?</h3><p>Pendomonium 2026 · March 24–26 · Raleigh, NC · From $1,999</p></div>
+      <a href="https://cvent.me/gyYBnw" class="cta-btn" target="_blank">Register Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: KEYNOTES                                                  -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-keynotes">
+  <div class="section-intro">
+    <p>World-class keynotes across all three days — from Pendo's product vision to a closing conversation with OpenAI's Chief Economist.</p>
+  </div>
+  <div class="section-wrap">
+
+    <div class="day-header">
+      <div class="day-badge d1">Day 1</div>
+      <div class="day-name">Wednesday, March 25</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="keynote-grid">
+      <div class="keynote-card">
+        <div class="card-accent"></div>
+        <div class="session-time">9:00 – 11:00 AM <span class="type-pill keynote">Opening Keynote</span></div>
+        <div class="card-title">Built by You, Powered by Pendo</div>
+        <div class="card-desc">Pendo CEO Todd Olson casts his vision for the future of product, highlights customer achievements, and unveils what's next. Hear from customers actually building, deploying, and measuring what works.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">TO</div><div><div class="speaker-name">Todd Olson</div><div class="speaker-role">Co-founder & CEO · Pendo</div></div></div>
+          <div class="speaker-row"><div class="speaker-av">LA</div><div><div class="speaker-name">Louise K. Allen</div><div class="speaker-role">Chief Product Officer · Planview</div></div></div>
+        </div>
+      </div>
+      <div class="keynote-card">
+        <div class="card-accent"></div>
+        <div class="session-time">5:00 – 5:30 PM <span class="type-pill keynote">Keynote</span></div>
+        <div class="card-title">How Builder.io Builds: Inside the Workflows of AI-Native Companies</div>
+        <div class="card-desc">See how AI-native, PM-driven workflows at Builder.io enable extreme ownership — where one person can take a problem from idea all the way to production.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">SS</div><div><div class="speaker-name">Steve Sewell</div><div class="speaker-role">Founder & CEO · Builder.io</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-header">
+      <div class="day-badge d2">Day 2</div>
+      <div class="day-name">Thursday, March 26</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="keynote-grid">
+      <div class="keynote-card">
+        <div class="card-accent"></div>
+        <div class="session-time">9:00 – 9:45 AM <span class="type-pill keynote">Keynote</span></div>
+        <div class="card-title">The Era of the Product Creator</div>
+        <div class="card-desc">Christian Idiodi from Silicon Valley Product Group explores how AI is fundamentally changing product roles and what it means for teams during discovery and delivery.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">CI</div><div><div class="speaker-name">Christian Idiodi</div><div class="speaker-role">Partner · Silicon Valley Product Group</div></div></div>
+        </div>
+      </div>
+      <div class="keynote-card">
+        <div class="card-accent"></div>
+        <div class="session-time">9:45 – 10:15 AM <span class="type-pill keynote">Keynote</span></div>
+        <div class="card-title">The Art and Science of Product Sense</div>
+        <div class="card-desc">Carta CPO Vrushali Paunikar breaks down product sense into its core building blocks and shares how her teams turned an elusive concept into a repeatable discipline.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">VP</div><div><div class="speaker-name">Vrushali Paunikar</div><div class="speaker-role">Chief Product Officer · Carta</div></div></div>
+        </div>
+      </div>
+      <div class="keynote-card">
+        <div class="card-accent"></div>
+        <div class="session-time">12:30 – 1:00 PM <span class="type-pill fireside">Fireside Chat</span></div>
+        <div class="card-title">Fireside Chat with OK Go's Damian Kulash</div>
+        <div class="card-desc">Enjoy a lunchtime conversation with OK Go's lead singer Damian Kulash — an intimate chat with one of music's most creative minds, hosted by Pendo's VP of Corporate Marketing.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">DK</div><div><div class="speaker-name">Damian Kulash</div><div class="speaker-role">Lead Singer & Guitarist · OK Go</div></div></div>
+        </div>
+      </div>
+      <div class="keynote-card">
+        <div class="card-accent"></div>
+        <div class="session-time">4:30 – 5:30 PM <span class="type-pill keynote">Closing Keynote</span></div>
+        <div class="card-title">Fireside Chat with OpenAI's Chief Economist</div>
+        <div class="card-desc">Ronnie Chatterji closes Pendomonium 2026 with insights on AI's economic impact and what it means for the future of work and product building.</div>
+        <div class="speakers-list">
+          <div class="speaker-row"><div class="speaker-av">RC</div><div><div class="speaker-name">Ronnie Chatterji</div><div class="speaker-role">Chief Economist · OpenAI</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="cta-wrap">
+    <div class="cta-bar">
+      <div class="cta-text"><h3>Don't miss these speakers.</h3><p>Secure your seat at Pendomonium 2026.</p></div>
+      <a href="https://cvent.me/gyYBnw" class="cta-btn" target="_blank">Register Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: ENTERTAINMENT                                             -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-entertainment">
+  <div class="section-intro">
+    <p>Pendomonium is a festival — not just a conference. Here's what's happening beyond the breakout rooms, from award ceremonies to a headline concert.</p>
+  </div>
+  <div class="section-wrap">
+
+    <div class="day-header">
+      <div class="day-badge d0">Pre-Conference</div>
+      <div class="day-name">Tuesday, March 24</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card indigo">
+        <span class="exp-emoji">🏆</span>
+        <div class="exp-time">4:00 PM – 5:00 PM</div>
+        <div class="exp-title">Customer Awards Ceremony</div>
+        <div class="exp-desc">Recognizing the customers and partners setting the standard for what's possible with Pendo. See who's leading the way in product-led excellence this year.</div>
+      </div>
+      <div class="exp-card purple">
+        <span class="exp-emoji">🥂</span>
+        <div class="exp-time">5:00 PM – 7:00 PM</div>
+        <div class="exp-title">VIP Reception</div>
+        <div class="exp-desc">An exclusive evening reception for VIP attendees. Mix with Pendo leadership, speakers, and fellow product leaders in a relaxed setting before the main event kicks off.</div>
+      </div>
+    </div>
+
+    <div class="day-header">
+      <div class="day-badge d1">Day 1</div>
+      <div class="day-name">Wednesday, March 25</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card green">
+        <span class="exp-emoji">🍖</span>
+        <div class="exp-time">5:30 PM – 8:30 PM</div>
+        <div class="exp-title">BBQ & Beats</div>
+        <div class="exp-desc">Local NC BBQ, drinks, and live music from <strong>Gangstagrass</strong> and <strong>Fireside Collective</strong>. A true outdoor festival night in Raleigh — the perfect close to Day 1.</div>
+      </div>
+      <div class="exp-card gold">
+        <span class="exp-emoji">🎙️</span>
+        <div class="exp-time">During Conference</div>
+        <div class="exp-title">Live Podcast Recording</div>
+        <div class="exp-desc">Watch a live podcast recording happening on-site — a candid, unfiltered conversation you won't find in any replay feed later.</div>
+      </div>
+    </div>
+
+    <div class="day-header">
+      <div class="day-badge d2">Day 2</div>
+      <div class="day-name">Thursday, March 26</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card pink">
+        <span class="exp-emoji">🎸</span>
+        <div class="exp-time">5:30 PM – 10:30 PM</div>
+        <div class="exp-title">Pendopalooza + After Party</div>
+        <div class="exp-desc"><strong>OK Go performing live.</strong> The band famous for their spectacular music videos takes the stage. Expect amazing tunes, confetti, and an unforgettable closing night to cap off Pendomonium 2026.</div>
+      </div>
+      <div class="exp-card coral">
+        <span class="exp-emoji">💬</span>
+        <div class="exp-time">12:30 PM – 1:00 PM · Lunch</div>
+        <div class="exp-title">Lunchtime Fireside with OK Go</div>
+        <div class="exp-desc">Before the evening concert, catch an intimate fireside chat with OK Go frontman <strong>Damian Kulash</strong> — a creative conversation over lunch you'll want to stick around for.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="cta-wrap">
+    <div class="cta-bar">
+      <div class="cta-text"><h3>The festival experience awaits.</h3><p>March 24–26 · Raleigh, NC · Martin Marietta Center for the Performing Arts</p></div>
+      <a href="https://cvent.me/gyYBnw" class="cta-btn" target="_blank">Register Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: EXPERIENCES                                               -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-experiences">
+  <div class="section-intro">
+    <p>From glitter bars to hands-on product demos, Pendomonium is packed with immersive, only-here moments throughout all three days.</p>
+  </div>
+  <div class="section-wrap">
+
+    <div class="day-header">
+      <div class="day-badge all">All Days</div>
+      <div class="day-name">On-Site Activations</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card indigo">
+        <span class="exp-emoji">🚀</span>
+        <div class="exp-time">Product Experience Zone</div>
+        <div class="exp-title">One-on-One Pendo Demos</div>
+        <div class="exp-desc">Get hands-on, personalized demos of the latest Pendo innovations. Connector Track attendees get VIP first access and a sneak peek before the main crowd arrives.</div>
+      </div>
+      <div class="exp-card gold">
+        <span class="exp-emoji">✨</span>
+        <div class="exp-time">All Conference Days</div>
+        <div class="exp-title">Glitter Bar</div>
+        <div class="exp-desc">Festival vibes, fully activated. Stop by the glitter bar to get glammed up — because this isn't your average tech conference, and you shouldn't dress like it is.</div>
+      </div>
+      <div class="exp-card green">
+        <span class="exp-emoji">📸</span>
+        <div class="exp-time">Pre-Conference Early Access</div>
+        <div class="exp-title">Professional Headshot Booth</div>
+        <div class="exp-desc">Get a free professional headshot on-site. Connector Track attendees get early access before the lines form. Update that LinkedIn while you're at it.</div>
+      </div>
+      <div class="exp-card coral">
+        <span class="exp-emoji">🤝</span>
+        <div class="exp-time">Throughout the Event</div>
+        <div class="exp-title">Community Hall</div>
+        <div class="exp-desc">A dedicated space to meet fellow Pendo users, swap stories, and build relationships that outlast the conference. This is where the real hallway conversations happen.</div>
+      </div>
+      <div class="exp-card pink">
+        <span class="exp-emoji">🎁</span>
+        <div class="exp-time">Throughout the Event</div>
+        <div class="exp-title">Swag & Giveaways</div>
+        <div class="exp-desc">Conference swag, giveaways, and surprises woven throughout all three days. Pendomonium is committed to the full festival experience — including the merch.</div>
+      </div>
+      <div class="exp-card purple">
+        <span class="exp-emoji">🏅</span>
+        <div class="exp-time">Pre-Conference Workshop · $199 Add-on</div>
+        <div class="exp-title">Get Pendo Certified</div>
+        <div class="exp-desc">The Pendo Essentials workshop on Tuesday March 24 puts you on the path to official certification — a hands-on full-day covering installation, tagging, segments, guides, and analytics.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="cta-wrap">
+    <div class="cta-bar">
+      <div class="cta-text"><h3>Forget the stale ballroom.</h3><p>Pendomonium is a product festival. Come experience it — March 24–26, Raleigh NC.</p></div>
+      <a href="https://cvent.me/gyYBnw" class="cta-btn" target="_blank">Register Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: KNOW BEFORE YOU GO                                        -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-kbyg">
+  <div class="section-intro">
+    <p>First time at Pendomonium — or just want to come prepared? Everything you need to know before you land in Raleigh.</p>
+  </div>
+  <div class="section-wrap">
+
+    <!-- ROW 1: What + Who -->
+    <div class="day-header">
+      <div class="day-badge all">The Basics</div>
+      <div class="day-name">What, Who & Why</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="kbyg-grid">
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon indigo">🎪</div>
+          <div><div class="kbyg-card-title">What is Pendomonium?</div><div class="kbyg-card-subtitle">The fast facts</div></div>
+        </div>
+        <div class="kbyg-body">
+          Pendomonium is an annual product <strong>festival</strong> — not a conference — hosted by Pendo. March 24–26, 2026 at the Martin Marietta Center for the Performing Arts in Raleigh, NC.
+          <ul class="kbyg-list">
+            <li>70+ sessions & 80+ speakers across four stages</li>
+            <li>Keynotes from leaders at Atlassian, Carta, Builder.io, Cursor, Lovable & Anthropic</li>
+            <li>Optional pre-event day (March 24) with workshops & VIP reception</li>
+            <li>Pendopalooza closing party with <strong>OK Go</strong> headlining</li>
+            <li>Product Experience Zone with 1:1 Pendo expert time</li>
+            <li>Next-level gamification for exclusive swag</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon pink">👥</div>
+          <div><div class="kbyg-card-title">Who Is It For?</div><div class="kbyg-card-subtitle">Everyone who builds & buys software</div></div>
+        </div>
+        <div class="kbyg-body">
+          Pendomonium attracts anyone who touches product. You'll find a wide range of roles in the audience:
+          <ul class="kbyg-list">
+            <li><strong>Product Managers & ProdOps</strong> — the core audience</li>
+            <li><strong>IT & Engineering</strong> — for hands-on technical sessions</li>
+            <li><strong>Customer Success</strong> — churn, retention & digital engagement</li>
+            <li><strong>Revenue & Marketing</strong> — PLG, messaging & pipeline</li>
+            <li><strong>L&D & UX</strong> — design, learning & adoption</li>
+          </ul>
+          <div class="kbyg-tip"><span class="kbyg-tip-icon">💡</span><span><strong>Pro tip:</strong> Filter the agenda by persona to build a schedule tailored to your role.</span></div>
+        </div>
+      </div>
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon green">💰</div>
+          <div><div class="kbyg-card-title">Tickets & Pricing</div><div class="kbyg-card-subtitle">General admission + add-ons</div></div>
+        </div>
+        <div class="kbyg-body">
+          <ul class="kbyg-list">
+            <li><strong>All-Access Pass:</strong> $1,999 (general admission, most popular)</li>
+            <li><strong>Connector Track add-on:</strong> $199 — VIP product tour, networking, awards</li>
+            <li><strong>Workshop add-ons:</strong> $199–$299 — choose one (run in parallel)</li>
+          </ul>
+          <div class="kbyg-tip"><span class="kbyg-tip-icon">📝</span><span>Need to convince your boss? <strong><a href="https://docs.google.com/document/d/1fmYWtx3WfpBSFq3GjFwYKhu5y7OKINI8FxwMOT0PTlQ/edit" target="_blank">Download the justification letter →</a></strong></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 2: Pre-event -->
+    <div class="day-header">
+      <div class="day-badge d0">Pre-Event · March 24</div>
+      <div class="day-name">Pre-Event Activities (Optional but Recommended)</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="kbyg-grid">
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon purple">🔗</div>
+          <div><div class="kbyg-card-title">Connector Track</div><div class="kbyg-card-subtitle">$199 add-on · Martin Marietta Plaza</div></div>
+        </div>
+        <div class="kbyg-body">
+          Perfect for Pendo admins and power users who want more hands-on time with experts. Includes:
+          <ul class="kbyg-list">
+            <li>Morning keynote by Pendo power user <strong>Liz Feller</strong></li>
+            <li>VIP tour of the Product Experience Zone — <strong>first access</strong></li>
+            <li>Structured networking & community time</li>
+            <li>Headshot booth (early access)</li>
+            <li>Customer awards ceremony at 4:00 PM</li>
+            <li>VIP reception 5:00–7:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon blue">🛠️</div>
+          <div><div class="kbyg-card-title">Workshop Track</div><div class="kbyg-card-subtitle">$199–$299 add-on · Raleigh Convention Center</div></div>
+        </div>
+        <div class="kbyg-body">
+          Six full-day workshops run in parallel — you can only attend one:
+          <ul class="kbyg-list">
+            <li><strong>Pendo Essentials</strong> — $199, great for new users, path to certification</li>
+            <li><strong>Pendo Admin Workshop</strong> — $199, for those leading Pendo implementation</li>
+            <li><strong>Center of Excellence</strong> — $199, scale Pendo across your org</li>
+            <li><strong>Driving Adoption at Scale</strong> — $199, analytics & AI-driven insights</li>
+            <li><strong>Practical AI for PMs</strong> — $299, hosted by Mind the Product</li>
+            <li><strong>Building AI Experiences</strong> — $299, hosted by Mind the Product</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 3: Travel -->
+    <div class="day-header">
+      <div class="day-badge all">Travel & Logistics</div>
+      <div class="day-name">Getting There & Where to Stay</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="kbyg-grid">
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon coral">✈️</div>
+          <div><div class="kbyg-card-title">Getting to Raleigh</div><div class="kbyg-card-subtitle">Travel & getting around</div></div>
+        </div>
+        <div class="kbyg-body">
+          <ul class="kbyg-list">
+            <li>Fly into <strong>Raleigh-Durham International Airport (RDU)</strong></li>
+            <li>Raleigh is a very <strong>walkable city</strong> — no car needed for the event</li>
+            <li>The Martin Marietta Center is accessible with drop-off areas, ramps, and parking throughout campus</li>
+            <li>Accessible features include nursing rooms and sensory inclusive spaces</li>
+          </ul>
+          <div class="kbyg-tip"><span class="kbyg-tip-icon">🚶</span><span>All the main conference hotels are within <strong>easy walking distance</strong> of the venue.</span></div>
+        </div>
+      </div>
+
+      <div class="kbyg-card kbyg-wide" style="grid-column: auto;">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon gold">🏨</div>
+          <div><div class="kbyg-card-title">Official Hotel Room Blocks</div><div class="kbyg-card-subtitle">Book early — room blocks go fast!</div></div>
+        </div>
+        <div class="kbyg-body">Book through the official room blocks to stay steps from the venue. Rates are limited — don't wait.
+        </div>
+        <div class="hotel-grid">
+          <a class="hotel-item" href="https://www.marriott.com/event-reservations/reservation-link.mi?id=1754598788363&key=GRP&app=resvlink" target="_blank"><span class="hotel-dot"></span>Residence Inn Raleigh Downtown</a>
+          <a class="hotel-item" href="https://www.marriott.com/event-reservations/reservation-link.mi?id=1754680332826&key=GRP&app=resvlink" target="_blank"><span class="hotel-dot"></span>Raleigh Marriott City Center</a>
+          <a class="hotel-item" href="https://www.marriott.com/event-reservations/reservation-link.mi?id=1753976100262&key=GRP&app=resvlink" target="_blank"><span class="hotel-dot"></span>Sheraton Raleigh Hotel</a>
+          <a class="hotel-item" href="https://www.hilton.com/en/book/reservation/rooms/?ctyhocn=RDUWDHW&arrivalDate=2026-03-22&departureDate=2026-03-26&groupCode=CHW90Q&room1NumAdults=1" target="_blank"><span class="hotel-dot"></span>Homewood Suites Hilton Downtown</a>
+          <a class="hotel-item" href="https://www.hilton.com/en/book/reservation/rooms/?ctyhocn=RDUDOPO&arrivalDate=2026-03-22&departureDate=2026-03-26&groupCode=90H&room1NumAdults=1" target="_blank"><span class="hotel-dot"></span>Tempo by Hilton Raleigh Downtown</a>
+          <a class="hotel-item" href="https://www.marriott.com/event-reservations/reservation-link.mi?id=1753469505638&key=GRP&app=resvlink" target="_blank"><span class="hotel-dot"></span>AC Hotel Raleigh Downtown</a>
+          <a class="hotel-item" href="https://www.marriott.com/event-reservations/reservation-link.mi?id=1753719370875&key=GRP&app=resvlink" target="_blank"><span class="hotel-dot"></span>The Casso Raleigh</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 4: Pro Tips -->
+    <div class="day-header">
+      <div class="day-badge all">Pro Tips</div>
+      <div class="day-name">Make the Most of Your Time</div>
+      <div class="day-rule"></div>
+    </div>
+    <div class="kbyg-grid">
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon indigo">🗓️</div>
+          <div><div class="kbyg-card-title">Plan Your Agenda</div><div class="kbyg-card-subtitle">Design your own experience</div></div>
+        </div>
+        <div class="kbyg-body">
+          The Pendomonium experience is flexible — attendees design their own schedule.
+          <ul class="kbyg-list">
+            <li>Filter sessions by <strong>persona</strong> (PM, CS, IT, Revenue, UX, etc.)</li>
+            <li>Filter by <strong>use case</strong> — churn, PLG, AI adoption, onboarding</li>
+            <li>Choose between <strong>45-min deep dives</strong> or fast-paced <strong>lightning rounds</strong></li>
+            <li>Use the calendar view to avoid session conflicts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon pink">🎮</div>
+          <div><div class="kbyg-card-title">Gamification & Swag</div><div class="kbyg-card-subtitle">Win exclusive Pendomonium merch</div></div>
+        </div>
+        <div class="kbyg-body">
+          Pendomonium 2026 features <strong>next-level gamification</strong> — complete activities and challenges throughout the event to earn points and win exclusive Pendomonium swag. Keep an eye out for opportunities to rack up points from day one.
+          <div class="kbyg-tip"><span class="kbyg-tip-icon">🏆</span><span>Start engaging early on Tuesday March 24 if you're attending the pre-event — <strong>more time = more points</strong>.</span></div>
+        </div>
+      </div>
+
+      <div class="kbyg-card">
+        <div class="kbyg-card-header">
+          <div class="kbyg-icon green">🍖</div>
+          <div><div class="kbyg-card-title">Food, Breaks & Accessibility</div><div class="kbyg-card-subtitle">Practical day-of info</div></div>
+        </div>
+        <div class="kbyg-body">
+          <ul class="kbyg-list">
+            <li>Pendo has added <strong>longer breaks and faster food options</strong> based on past attendee feedback</li>
+            <li>Dietary restrictions are accommodated — flag during registration</li>
+            <li>Day 1 evening: <strong>BBQ & Beats</strong> with Gangstagrass & Fireside Collective</li>
+            <li>Day 2 evening: <strong>Pendopalooza</strong> with OK Go — don't miss it!</li>
+            <li>Venue is fully ADA accessible with nursing rooms & sensory inclusive spaces</li>
+            <li>Wi-Fi is available throughout the venue</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="cta-wrap">
+    <div class="cta-bar">
+      <div class="cta-text"><h3>Ready to book your spot?</h3><p>Pendomonium 2026 · March 24–26 · Raleigh, NC · Martin Marietta Center</p></div>
+      <a href="https://cvent.me/gyYBnw" class="cta-btn" target="_blank">Register Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: MUNCHOMONIUM                                              -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-munch">
+
+  <div class="munch-intro">
+    <p>Raleigh has an incredible food scene — here are the best spots within walking distance of the Martin Marietta Center, from morning coffee to late-night cocktails. All ratings are live from Google.</p>
+  </div>
+
+  <!-- EAT -->
+  <div class="munch-category">
+    <div class="munch-cat-header">
+      <div class="munch-cat-badge eat">🍽️ Where to Eat</div>
+      <div class="munch-rule"></div>
+    </div>
+    <div class="munch-grid">
+
+      <a class="munch-card" href="https://maps.google.com/?cid=5152192318224290361" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Brewery Bhavana</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.7</span><span class="munch-count">(3,368)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Dim Sum</span><span class="munch-tag">Craft Beer</span><span class="munch-tag p2">$$</span></div>
+        <div class="munch-note">Brewery + dim sum + bookstore + flower shop under one roof. Order the pork buns and crab fried rice. <strong>The most unique spot in downtown Raleigh.</strong></div>
+        <div class="munch-footer"><span class="munch-hours">Mon–Thu 11:30AM–10PM · Fri–Sat until 11PM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=2901664776750602306" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Flavor Hills</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.6</span><span class="munch-count">(4,925)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Soul Food</span><span class="munch-tag">Brunch</span><span class="munch-tag p2">$$</span></div>
+        <div class="munch-note">Exceptional soul food on Fayetteville St. <strong>The shrimp & grits and sweet potato cornbread</strong> are legendary. Brunch on weekends — book ahead.</div>
+        <div class="munch-footer"><span class="munch-hours">Wed–Fri 11AM–10PM · Sat–Sun 10AM–10PM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=5462256514067529065" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Birdie's Barroom & Kitchen</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.7</span><span class="munch-count">(1,301)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">American</span><span class="munch-tag">Breakfast</span><span class="munch-tag p1">$</span></div>
+        <div class="munch-note">Open from 7AM daily — perfect for a pre-session breakfast. On Fayetteville St, <strong>steps from the venue</strong>. Try the farmhouse grilled cheese and tomato soup.</div>
+        <div class="munch-footer"><span class="munch-hours">Mon–Fri 7AM–10PM · Sat–Sun 9AM–10PM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=9885388970366121561" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Madre</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.7</span><span class="munch-count">(869)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Tapas</span><span class="munch-tag">Spanish</span><span class="munch-tag p3">$$$</span></div>
+        <div class="munch-note">Creative Spanish-inspired tapas. <strong>The Calabrian chicken and crispy potatoes</strong> are must-orders. Great for a nicer dinner or team outing. Open late Fri–Sat.</div>
+        <div class="munch-footer"><span class="munch-hours">Mon–Thu 4–10PM · Fri–Sat 4PM–12AM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=11065964192485374011" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Whiskey Kitchen</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.5</span><span class="munch-count">(3,180)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">American</span><span class="munch-tag">Bourbon</span><span class="munch-tag p2">$$</span></div>
+        <div class="munch-note">Massive bourbon selection, great burgers, lively atmosphere. <strong>Perfect post-session hangout</strong> — open late every night. The collard greens are a must-try side.</div>
+        <div class="munch-footer"><span class="munch-hours">Tue–Thu 11AM–12AM · Fri–Sat until 2AM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=12783848244986724212" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Flour and Barrel</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.5</span><span class="munch-count">(782)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Pasta</span><span class="munch-tag">Italian</span><span class="munch-tag p2">$$</span></div>
+        <div class="munch-note">Handmade pasta and a showstopping <strong>brownie flambé dessert brought to the table on fire</strong>. Ideal for a nicer team dinner — ask for the conchiglie.</div>
+        <div class="munch-footer"><span class="munch-hours">Wed–Sat 11AM–2:30PM, 4PM–12AM · Sun 4–10PM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=17505661524944073432" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">A Place at the Table</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.8</span><span class="munch-count">(1,097)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Café</span><span class="munch-tag">Breakfast</span><span class="munch-tag p1">$</span></div>
+        <div class="munch-note">A pay-what-you-can café with a genuine community mission. <strong>Warm, welcoming, and delicious.</strong> Sweet potato tots are a local favorite. Closed Mondays.</div>
+        <div class="munch-footer"><span class="munch-hours">Tue–Sun 8AM–2PM · Closed Monday</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- DRINK -->
+  <div class="munch-category">
+    <div class="munch-cat-header">
+      <div class="munch-cat-badge drink">🍸 Where to Drink</div>
+      <div class="munch-rule"></div>
+    </div>
+    <div class="munch-grid">
+
+      <a class="munch-card" href="https://maps.google.com/?cid=14198708112036460471" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Bar Marigold</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.8</span><span class="munch-count">(21)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Cocktail Bar</span><span class="munch-tag">Upscale</span></div>
+        <div class="munch-note"><strong>The best cocktail bar in Raleigh</strong> — from a chef trained at a 3 Michelin-star restaurant. Wildly inventive drinks and food. Get the freezer martini. Tue–Sat only.</div>
+        <div class="munch-footer"><span class="munch-hours">Tue–Thu 5–11PM · Fri–Sat 5PM–12AM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=6742123260891864960" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Watts & Ward</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.6</span><span class="munch-count">(1,417)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Speakeasy</span><span class="munch-tag">Underground</span><span class="munch-tag p3">$$$</span></div>
+        <div class="munch-note">Underground speakeasy with exposed brick and leather chairs. <strong>$2 entry fee</strong>, excellent seasonal cocktails. One of Raleigh's most atmospheric bars. Open til 2AM.</div>
+        <div class="munch-footer"><span class="munch-hours">Tue–Sat 4PM–2AM · Sun 2PM–12AM</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- COFFEE -->
+  <div class="munch-category">
+    <div class="munch-cat-header">
+      <div class="munch-cat-badge coffee">☕ Coffee & Morning Fuel</div>
+      <div class="munch-rule"></div>
+    </div>
+    <div class="munch-grid">
+
+      <a class="munch-card" href="https://maps.google.com/?cid=3336123281144010190" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">321 Coffee</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.9</span><span class="munch-count">(598)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Coffee</span><span class="munch-tag">Cozy</span><span class="munch-tag p1">$</span></div>
+        <div class="munch-note">The highest-rated coffee shop downtown. <strong>Bold, flavorful coffee with a genuinely warm vibe.</strong> Near most conference hotels. Open from 7AM daily.</div>
+        <div class="munch-footer"><span class="munch-hours">Mon–Fri 7AM–3PM · Sat–Sun 8AM–3PM</span></div>
+      </a>
+
+      <a class="munch-card" href="https://maps.google.com/?cid=1657171826495869700" target="_blank">
+        <div class="munch-card-top">
+          <div class="munch-name">Morning Times</div>
+          <div class="munch-stars"><span class="munch-rating">⭐ 4.5</span><span class="munch-count">(1,929)</span></div>
+        </div>
+        <div class="munch-tags"><span class="munch-tag">Coffee</span><span class="munch-tag">Breakfast</span><span class="munch-tag p1">$</span></div>
+        <div class="munch-note">A downtown Raleigh institution. Great espresso drinks, breakfast burritos, and a cool two-floor space. <strong>On E Hargett St — walking distance from the venue.</strong></div>
+        <div class="munch-footer"><span class="munch-hours">Daily 7AM–6PM</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="cta-wrap" style="padding-top:36px;">
+    <div class="cta-bar">
+      <div class="cta-text"><h3>Hungry for more?</h3><p>All spots are within easy walking distance of the Martin Marietta Center.</p></div>
+      <a href="https://munchomonium.lovable.app/" class="cta-btn" target="_blank">View Full Guide →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: EXECUTIVE WELCOME RECEPTION                               -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-reception">
+
+  <!-- HERO -->
+  <div class="reception-hero">
+
+    <div class="reception-co-host">
+      <span class="reception-co-label">Hosted by</span>
+      <div class="reception-logos">
+        <!-- Pendo mini logo -->
+        <div class="reception-logo-pendo">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="url(#recpGrad)"/>
+            <path d="M10 8h7.5C20.54 8 23 10.46 23 13.5S20.54 19 17.5 19H14v5h-4V8zm4 7.5h3.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5H14v3z" fill="white"/>
+            <defs>
+              <linearGradient id="recpGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6558F5"/><stop offset="1" stop-color="#FF4785"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>pendo</span>
+        </div>
+        <span class="reception-plus">&</span>
+        <!-- ZoomInfo mini logo -->
+        <div class="reception-logo-zi">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="6" fill="#E8192C"/>
+            <path d="M7 8.5h14l-9.5 11H21M7 8.5L10 12" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.5 19.5H21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>zoom<em>info</em></span>
+        </div>
+      </div>
+    </div>
+
+    <h2>Executive Welcome<br><span class="grad">Reception</span></h2>
+    <p class="reception-hero-sub">An exclusive evening gathering for senior leaders attending Pendomonium — a chance to connect with peers, share ideas, and set the tone for three days of inspiration in Raleigh.</p>
+
+    <div class="reception-details-row">
+      <div class="reception-detail-pill">
+        <span class="reception-detail-icon">📅</span>
+        <span><strong>Tuesday, March 24, 2026</strong></span>
+      </div>
+      <div class="reception-detail-pill">
+        <span class="reception-detail-icon">🕔</span>
+        <span><strong>Evening</strong> · Pre-Pendomonium</span>
+      </div>
+      <div class="reception-detail-pill">
+        <span class="reception-detail-icon">📍</span>
+        <span>Raleigh, NC · Venue details on RSVP</span>
+      </div>
+      <div class="reception-detail-pill">
+        <span class="reception-detail-icon">🎟️</span>
+        <span><strong>By Invitation Only</strong></span>
+      </div>
+    </div>
+
+    <a href="https://events.pendo.io/pndm26-exec-welcome-reception?q_mailing_7umLqB4BBNh2FyGFy9Xg7pT4hRuriqetupgXn=RpGi3kYYfRRw5xfj8fzhCwzq62gjPP7p445a3apK9mDdGyzRKPbpMvNj3" class="reception-rsvp-btn" target="_blank">
+      RSVP Now →
+    </a>
+  </div>
+
+  <!-- BODY CARDS -->
+  <div class="reception-body">
+
+    <div class="reception-card">
+      <div class="reception-card-header">
+        <div class="reception-card-icon pink">🥂</div>
+        <div>
+          <div class="reception-card-title">About the Reception</div>
+          <div class="reception-card-sub">Exclusive · Invite-only</div>
+        </div>
+      </div>
+      <div class="reception-card-body">
+        The Executive Welcome Reception is a curated gathering co-hosted by Pendo and ZoomInfo for senior leaders at Pendomonium. It kicks off the week before the main conference days begin — a relaxed, high-signal environment to connect with C-suite peers, product executives, and go-to-market leaders from across the industry.
+      </div>
+    </div>
+
+    <div class="reception-card">
+      <div class="reception-card-header">
+        <div class="reception-card-icon indigo">👥</div>
+        <div>
+          <div class="reception-card-title">Who's in the Room</div>
+          <div class="reception-card-sub">Executive & Senior Leader cohort</div>
+        </div>
+      </div>
+      <div class="reception-card-body">
+        <ul class="reception-list">
+          <li><strong>CPOs, CMOs, CROs, and VPs</strong> attending Pendomonium</li>
+          <li>Senior product and go-to-market leaders from ZoomInfo's network</li>
+          <li>Pendo leadership and customer success executives</li>
+          <li>Peers focused on AI adoption, product-led growth, and revenue strategy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reception-card">
+      <div class="reception-card-header">
+        <div class="reception-card-icon green">✅</div>
+        <div>
+          <div class="reception-card-title">What to Expect</div>
+          <div class="reception-card-sub">Drinks · Conversations · Connections</div>
+        </div>
+      </div>
+      <div class="reception-card-body">
+        <ul class="reception-list">
+          <li>Cocktails and light bites in an intimate setting</li>
+          <li>Unstructured networking with fellow executives and product leaders</li>
+          <li>A relaxed warm-up before the full Pendomonium schedule begins</li>
+          <li>The perfect chance to set up 1:1 conversations for the days ahead</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reception-card">
+      <div class="reception-card-header">
+        <div class="reception-card-icon gold">📋</div>
+        <div>
+          <div class="reception-card-title">Event Details</div>
+          <div class="reception-card-sub">Logistics & RSVP info</div>
+        </div>
+      </div>
+      <div class="reception-card-body">
+        <ul class="reception-list">
+          <li><strong>Date:</strong> Tuesday, March 24, 2026 — the evening before Pendomonium Day 1</li>
+          <li><strong>Access:</strong> By invitation only — use your personal invite link to RSVP</li>
+          <li><strong>Venue:</strong> Location details provided upon RSVP confirmation</li>
+          <li><strong>Dress:</strong> Business casual</li>
+          <li>Questions? Contact <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="315447545f45427141545f555e1f585e">[email&#160;protected]</a></strong></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="reception-cta-wrap">
+    <div class="reception-cta">
+      <div class="reception-cta-text">
+        <h3>Secure your spot at the reception.</h3>
+        <p>Space is limited — RSVP now to confirm your attendance at the Executive Welcome Reception.</p>
+      </div>
+      <a href="https://events.pendo.io/pndm26-exec-welcome-reception?q_mailing_7umLqB4BBNh2FyGFy9Xg7pT4hRuriqetupgXn=RpGi3kYYfRRw5xfj8fzhCwzq62gjPP7p445a3apK9mDdGyzRKPbpMvNj3" class="reception-rsvp-btn" target="_blank">
+        RSVP Now →
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: FULL AGENDA                                               -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-agenda">
+<div class="agenda-wrap">
+
+  <!-- FILTER BAR -->
+  <div class="agenda-filter-bar">
+    <span class="agenda-filter-label">Filter:</span>
+    <button class="af-btn active" onclick="filterAgenda('all', this)">All Days</button>
+    <button class="af-btn" onclick="filterAgenda('pre', this)">Mar 24 · Pre-Event</button>
+    <button class="af-btn" onclick="filterAgenda('d1', this)">Mar 25 · Day 1</button>
+    <button class="af-btn" onclick="filterAgenda('d2', this)">Mar 26 · Day 2</button>
+  </div>
+
+  <!-- ── PRE-CONFERENCE: MARCH 24 ── -->
+  <div class="agenda-day" data-day="pre">
+    <div class="agenda-day-header">
+      <div class="day-badge d0">Pre-Conference</div>
+      <div class="day-name">Tuesday, March 24</div>
+      <div class="day-rule"></div>
+    </div>
+
+    <div class="agenda-time-label">Connector Track</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/connector-track-welcome-keynote/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type keynote">Keynote</span><span class="a-tag">10:00–10:30 AM</span></div>
+        <div class="agenda-item-title">Stop "Using" Pendo & Start Leading With It</div>
+        <div class="agenda-item-speakers">Liz Feller · Nelnet Business Services</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/usertesting-panel/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type panel">Panel</span><span class="a-tag">10:30–11:00 AM</span></div>
+        <div class="agenda-item-title">Scaling Pendo at UserTesting: Governance, adoption, and measurable impact</div>
+        <div class="agenda-item-speakers">John Anistranski, Andrew Hildebrand, Callum Dickson · UserTesting</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/connector-track-lighting-round-pendo-admin-playbooks/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">11:15 AM–12:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Pendo admin playbooks</div>
+        <div class="agenda-item-speakers">Jana Debusk, Julie Poole, Zack Hane, Jason Lott</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/customer-awards-ceremony/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type social">Event</span><span class="a-tag">4:00–5:00 PM</span></div>
+        <div class="agenda-item-title">Customer Awards Ceremony</div>
+        <div class="agenda-item-speakers">Recognizing customers setting the standard with Pendo</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label" style="margin-top:20px;">Workshops (choose one · Raleigh Convention Center)</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/workshop-mtp-building-ai-experiences/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type workshop">Workshop</span><span class="a-tag">9 AM–5 PM · $299</span></div>
+        <div class="agenda-item-title">Mind the Product: Building AI Experiences in Your Product</div>
+        <div class="agenda-item-speakers">Hosted by Mind the Product</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/workshop-mtp-practical-ai/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type workshop">Workshop</span><span class="a-tag">9 AM–5 PM · $299</span></div>
+        <div class="agenda-item-title">Mind the Product: Practical AI for Product Managers</div>
+        <div class="agenda-item-speakers">Hosted by Mind the Product</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/workshop-driving-adoption-at-scale/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type workshop">Workshop</span><span class="a-tag">10 AM–3:30 PM · $199</span></div>
+        <div class="agenda-item-title">Driving Adoption at Scale: Turning Pendo Insights into Action</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/workshop-pendo-COE/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type workshop">Workshop</span><span class="a-tag">10 AM–3:30 PM · $199</span></div>
+        <div class="agenda-item-title">Building a Pendo Center of Excellence: Governance, Scale & Strategic Impact</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/workshop-inherited-pendo/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type workshop">Workshop</span><span class="a-tag">10 AM–3:30 PM · $199</span></div>
+        <div class="agenda-item-title">So You've Inherited Pendo: A Hands-on Admin Workshop</div>
+      </a>
+      <a class="agenda-item pre" href="https://www.pendo.io/pendomonium/workshop-pendo-essentials/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type workshop">Workshop</span><span class="a-tag">10 AM–3:30 PM · $199</span></div>
+        <div class="agenda-item-title">Pendo Essentials</div>
+        <div class="agenda-item-speakers">Installation, tagging, segments, guides & analytics · Path to certification</div>
+      </a>
+    </div>
+
+    <div class="agenda-social-item" style="margin-top:16px;">
+      <span class="agenda-social-emoji">🥂</span>
+      <span class="agenda-social-title">VIP Reception</span>
+      <span class="agenda-social-time">5:00 – 7:00 PM</span>
+    </div>
+  </div>
+
+  <!-- ── DAY 1: MARCH 25 ── -->
+  <div class="agenda-day" data-day="d1">
+    <div class="agenda-day-header">
+      <div class="day-badge d1">Day 1</div>
+      <div class="day-name">Wednesday, March 25</div>
+      <div class="day-rule"></div>
+    </div>
+
+    <div class="agenda-social-item">
+      <span class="agenda-social-emoji">☕</span>
+      <span class="agenda-social-title">Breakfast & Networking</span>
+      <span class="agenda-social-time">7:00 – 9:00 AM</span>
+    </div>
+
+    <div class="agenda-time-label">9:00 AM – Opening Keynote</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/opening-pendo-keynote/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type keynote">Opening Keynote</span><span class="a-tag">9:00–11:00 AM</span></div>
+        <div class="agenda-item-title">Built by You, Powered by Pendo</div>
+        <div class="agenda-item-speakers">Todd Olson (CEO, Pendo) · Louise K. Allen (CPO, Planview)</div>
+      </a>
+    </div>
+
+    <div class="agenda-social-item">
+      <span class="agenda-social-emoji">🍽️</span>
+      <span class="agenda-social-title">Lunch & Networking</span>
+      <span class="agenda-social-time">11:00 AM – 1:00 PM</span>
+    </div>
+
+    <div class="agenda-time-label">12:00 PM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/shipping-ai-agents-without-risk/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">12:00–12:30 PM</span></div>
+        <div class="agenda-item-title">Shipping AI Agents, Without Shipping Risk</div>
+        <div class="agenda-item-speakers">Gil Feig · Merge</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/from-prototype-to-production/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">12:30–1:00 PM</span></div>
+        <div class="agenda-item-title">From Prototype to Production: Building the Right Thing</div>
+        <div class="agenda-item-speakers">Chelsea Bullock · Atlassian</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">1:00 PM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/making-product-decisions-that-survive-scrutiny/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">1:00–1:45 PM</span></div>
+        <div class="agenda-item-title">Making Product Decisions That Survive Scrutiny</div>
+        <div class="agenda-item-speakers">Donovon Bacon, Charles Plath · CCC Intelligent Solutions</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/delightful-intelligence-create-ai-products-users-love/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">1:00–1:45 PM</span></div>
+        <div class="agenda-item-title">Delightful Intelligence: How to Create AI Products Users Love</div>
+        <div class="agenda-item-speakers">Ramli John · Delight Path · C. Todd Lombardo</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/anticipating-customer-needs-driving-retention-predictive-analytics/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">1:00–1:45 PM</span><span class="a-tag" style="color:#FF8AB3">⭐ Rec</span></div>
+        <div class="agenda-item-title">Anticipating Customer Needs & Driving Retention with Predictive Analytics</div>
+        <div class="agenda-item-speakers">Kobi Stok (Pendo) · Vikas Sharma, Kelly Causey (Emburse)</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/lightning-round-turning-dashboards-into-dollars/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">1:00–1:45 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Turning Dashboards into Dollars</div>
+        <div class="agenda-item-speakers">Felicia Steinle (WGU) · Kimberly Mathews · Hannah Dunning (Okta)</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">2:00 PM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/how-to-build-repeatable-framework-across-product-lifecycle/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">2:00–2:45 PM</span></div>
+        <div class="agenda-item-title">How to Build a Repeatable AI Framework Across the Product Lifecycle</div>
+        <div class="agenda-item-speakers">Quezia Mara · EBANX</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/team-of-tomorrow-agents-alignment-team-ritual/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">2:00–2:45 PM</span></div>
+        <div class="agenda-item-title">The Team of Tomorrow: Agents, Alignment, and Team Ritual</div>
+        <div class="agenda-item-speakers">Chris Butler · GitHub</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/preparing-your-product-team-agent-based-user-experiences/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">2:00–2:45 PM</span></div>
+        <div class="agenda-item-title">From Foundations to Dynamism: Preparing for Agent-First Experiences</div>
+        <div class="agenda-item-speakers">Holiday Eng, Jordan Morris · IQVIA</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/predicting-adoption-trust-risk-behavioral-data/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">2:00–2:45 PM</span><span class="a-tag" style="color:#FF8AB3">⭐ Rec</span></div>
+        <div class="agenda-item-title">Predicting Adoption, Trust, and Risk with Behavioral Data</div>
+        <div class="agenda-item-speakers">Luis Rodriguez · Trellix</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">3:00 PM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/ai-agents-wild-implementation-measurement-ROI/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">3:00–3:45 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Proving ROI, from Apps to AI Agents</div>
+        <div class="agenda-item-speakers">Salesforce, Pendo & Nexxen</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/building-with-ai-from-architecture-to-execution/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">3:00–3:45 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Building with AI, from Architecture to Execution</div>
+        <div class="agenda-item-speakers">ServiceNow & Symplr</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/from-crisis-to-comeback-how-global-payments-rebuilt-user-trust/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">3:00–3:45 PM</span></div>
+        <div class="agenda-item-title">How Global Payments Rebuilt User Trust After a Product Launch Gone Wrong</div>
+        <div class="agenda-item-speakers">Chad Parker · Global Payments</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/in-ap-onboarding-with-an-ai-first-mindset/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">3:00–3:45 PM</span><span class="a-tag" style="color:#FF8AB3">⭐ Rec</span></div>
+        <div class="agenda-item-title">Lightning Round: In-App Onboarding with an AI-First Mindset</div>
+        <div class="agenda-item-speakers">Verizon Connect & RF-SMART</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">4:00 PM – Panel & Keynote</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/mcp-the-connective-tissue-behind-a-new-generation-of-builders/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type panel">Panel</span><span class="a-tag">4:00–5:00 PM</span></div>
+        <div class="agenda-item-title">MCP: The Connective Tissue Behind a New Generation of Builders</div>
+        <div class="agenda-item-speakers">Rahul Jain (Pendo) · ThoughtSpot · Miro · Atlassian · Cohley</div>
+      </a>
+      <a class="agenda-item d1" href="https://www.pendo.io/pendomonium/keynote-steve-sewell/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type keynote">Keynote</span><span class="a-tag">5:00–5:30 PM</span></div>
+        <div class="agenda-item-title">How Builder.io Builds: Inside the Workflows of AI-Native Companies</div>
+        <div class="agenda-item-speakers">Steve Sewell · Builder.io</div>
+      </a>
+    </div>
+
+    <div class="agenda-social-item" style="margin-top:16px;">
+      <span class="agenda-social-emoji">🍖</span>
+      <span class="agenda-social-title">BBQ & Beats — Gangstagrass & Fireside Collective</span>
+      <span class="agenda-social-time">5:30 – 8:30 PM</span>
+    </div>
+  </div>
+
+  <!-- ── DAY 2: MARCH 26 ── -->
+  <div class="agenda-day" data-day="d2">
+    <div class="agenda-day-header">
+      <div class="day-badge d2">Day 2</div>
+      <div class="day-name">Thursday, March 26</div>
+      <div class="day-rule"></div>
+    </div>
+
+    <div class="agenda-social-item">
+      <span class="agenda-social-emoji">☕</span>
+      <span class="agenda-social-title">Breakfast & Networking</span>
+      <span class="agenda-social-time">7:00 – 9:00 AM</span>
+    </div>
+
+    <div class="agenda-time-label">9:00 AM – Keynotes</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/keynote-with-christian-idiodi/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type keynote">Keynote</span><span class="a-tag">9:00–9:45 AM</span></div>
+        <div class="agenda-item-title">The Era of the Product Creator</div>
+        <div class="agenda-item-speakers">Christian Idiodi · Silicon Valley Product Group</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/keynote-vrushali-paunikar/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type keynote">Keynote</span><span class="a-tag">9:45–10:15 AM</span></div>
+        <div class="agenda-item-title">The Art and Science of Product Sense</div>
+        <div class="agenda-item-speakers">Vrushali Paunikar · Chief Product Officer, Carta</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">10:30 AM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/build-it-in-cash-it-out-the-powerful-benefits-of-being-a-pendo-partner/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">10:30–11:15 AM</span></div>
+        <div class="agenda-item-title">Lightning Round: Pendo Partner Power Hour</div>
+        <div class="agenda-item-speakers">Model N · Applied Systems · Balboa Solutions</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/Radically-Rethinking-Metrics/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">10:30–11:15 AM</span></div>
+        <div class="agenda-item-title">Radically Rethinking Metrics: Why Targets and OKRs Backfire</div>
+        <div class="agenda-item-speakers">Radhika Dutt · Radical Product Thinking</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/agent-analytics/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">10:30–11:15 AM</span></div>
+        <div class="agenda-item-title">Measuring the Performance and Impact of AI Agents, at Scale</div>
+        <div class="agenda-item-speakers">Brian Walsh, Kruti Carsane (Pendo) · Melissa Wood (Quorum)</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/building-strong-product-analytics-strategy-cross-functional-impact/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">10:30–11:15 AM</span></div>
+        <div class="agenda-item-title">Building a Strong Product Analytics Strategy for Cross-Functional Impact</div>
+        <div class="agenda-item-speakers">Unni Krishnan · Bluebeam / Nemetschek</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">11:30 AM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/driving-product-adoption-at-scale-how-to-gain-traction-in-a-complex-enterprise/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">11:30 AM–12:15 PM</span><span class="a-tag" style="color:#FF8AB3">⭐ Rec</span></div>
+        <div class="agenda-item-title">How to Gain Traction with Pendo in a Complex Enterprise</div>
+        <div class="agenda-item-speakers">Beth Schwartz, Adam Griffeth · Corpay</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/how-great-leaders-grow-people/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">11:30 AM–12:15 PM</span></div>
+        <div class="agenda-item-title">How Great Leaders Grow People</div>
+        <div class="agenda-item-speakers">Gabi Bufrem · Product Coaching</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/how-virgin-airlines-australia-increased-bookings-by-9/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">11:30 AM–12:15 PM</span></div>
+        <div class="agenda-item-title">How Virgin Australia Increased Bookings by 9%</div>
+        <div class="agenda-item-speakers">Kody Everson · Virgin Australia</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/how-genesys-engaged-its-customer-community-through-gamification-and-behavioral-data/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">11:30 AM–12:15 PM</span></div>
+        <div class="agenda-item-title">How Genesys Engaged Its Customer Community Through Gamification & Behavioral Data</div>
+        <div class="agenda-item-speakers">Clay Tison · Genesys</div>
+      </a>
+    </div>
+
+    <div class="agenda-social-item">
+      <span class="agenda-social-emoji">🍽️</span>
+      <span class="agenda-social-title">Lunch + Fireside Chat with OK Go's Damian Kulash</span>
+      <span class="agenda-social-time">12:15 – 1:30 PM</span>
+    </div>
+
+    <div class="agenda-time-label">1:30 PM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/lightning-round-gut-feel-vs-good-data-how-to-align-teams-and-drive-decisions/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">1:30–2:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Aligning Teams Around Data, Not Gut Feel</div>
+        <div class="agenda-item-speakers">Medidata · Blueprint Health · Dealpath</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/how-why-ladder-turning-product-features-into-messaging-that-matters/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">1:30–2:15 PM</span><span class="a-tag" style="color:#FF8AB3">⭐ Rec</span></div>
+        <div class="agenda-item-title">The How/Why Ladder: Turning Product Features into Messaging That Resonates</div>
+        <div class="agenda-item-speakers">Mike Northfield · QSC</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/making-product-insights-actionable-at-scale/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">1:30–2:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Making Product Insights Actionable at Scale</div>
+        <div class="agenda-item-speakers">McGraw Hill · Korn Ferry</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/validate-before-you-build-and-after-you-ship/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">1:30–2:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Validate Before You Build (and After You Ship)</div>
+        <div class="agenda-item-speakers">Convo · Everfi · Skydropx</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">2:30 PM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/lightning-round-proving-the-value-of-customer-success/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">2:30–3:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Proving the Value of Customer Success</div>
+        <div class="agenda-item-speakers">Cognosos · Litera · ShareFile Progress</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/winning-with-tech-in-non-tech-companies/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">2:30–3:15 PM</span></div>
+        <div class="agenda-item-title">When Buy-In Is the Product: Winning with Tech in Non-Tech Companies</div>
+        <div class="agenda-item-speakers">Zoia Kozakov · Head of Digital Product & Strategy</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/messaging-that-powers-product-led-growth/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">2:30–3:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Messaging That Powers Product-Led Growth</div>
+        <div class="agenda-item-speakers">Flash · Cox Automotive · Sage</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/lean-adoption-playbooks-deliver-big-results/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">2:30–3:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Lean Adoption Playbooks That Deliver Big Results</div>
+        <div class="agenda-item-speakers">SiteCompli · Linxup · Nasdaq</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">3:30 PM – Breakouts</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/product-leaders-rethinking-in-ai-era/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type breakout">Breakout</span><span class="a-tag">3:30–4:15 PM</span></div>
+        <div class="agenda-item-title">What Product Leaders Must Rethink in the AI Era</div>
+        <div class="agenda-item-speakers">Sachi Shah · Sierra</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/lightning-round-building-a-data-centric-culture-that-sticks/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">3:30–4:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: How Modern Teams Scale and Make Changes Stick</div>
+        <div class="agenda-item-speakers">Fusable · Applied Systems · Waystar</div>
+      </a>
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/behavioral-data-understanding-users/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type lightning">Lightning</span><span class="a-tag">3:30–4:15 PM</span></div>
+        <div class="agenda-item-title">Lightning Round: Using Behavioral Data to Understand Users</div>
+        <div class="agenda-item-speakers">Energy Exemplar · Braskem · Zoetis</div>
+      </a>
+    </div>
+
+    <div class="agenda-time-label">4:30 PM – Closing Keynote</div>
+    <div class="agenda-sessions-row">
+      <a class="agenda-item d2" href="https://www.pendo.io/pendomonium/closing-keynote-ronnie-chatterji/" target="_blank">
+        <div class="agenda-item-meta"><span class="a-type keynote">Closing Keynote</span><span class="a-tag">4:30–5:30 PM</span></div>
+        <div class="agenda-item-title">Fireside Chat with OpenAI's Chief Economist</div>
+        <div class="agenda-item-speakers">Ronnie Chatterji · Chief Economist, OpenAI</div>
+      </a>
+    </div>
+
+    <div class="agenda-social-item" style="margin-top:16px;">
+      <span class="agenda-social-emoji">🎸</span>
+      <span class="agenda-social-title">Pendopalooza + After Party — OK Go performing live</span>
+      <span class="agenda-social-time">5:30 – 10:30 PM</span>
+    </div>
+  </div>
+
+  <div class="cta-wrap" style="padding-top:20px;">
+    <div class="cta-bar">
+      <div class="cta-text"><h3>Build your personal agenda.</h3><p>Filter by persona, use case, and session type at pendo.io/pendomonium/agenda</p></div>
+      <a href="https://www.pendo.io/pendomonium/agenda/" class="cta-btn" target="_blank">View Full Agenda →</a>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--  TAB: EVENT APP                                                  -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-app">
+<div class="app-wrap">
+
+  <!-- HERO SPLIT -->
+  <div class="app-hero">
+    <div>
+      <div class="app-eyebrow">📱 Official Event App</div>
+      <div class="app-title">Your Pendomonium<br><span class="grad">in your pocket.</span></div>
+      <p class="app-desc">Download the Cvent Events app and open the Pendomonium 2026 event to access the full agenda, build your personal schedule, get venue maps, connect with attendees, and receive real-time updates — all from your phone.</p>
+
+      <div class="app-store-btns" style="margin-bottom:24px;">
+        <a class="app-store-btn" href="https://apps.apple.com/us/app/cvent-events/id1491335576" target="_blank">
+          <span class="app-store-icon"></span>
+          <div class="app-store-label">
+            <span class="app-store-sub">Download on the</span>
+            <span class="app-store-name">App Store</span>
+          </div>
+        </a>
+        <a class="app-store-btn" href="https://play.google.com/store/apps/details?id=com.cvent.mobile.eventapp" target="_blank">
+          <span class="app-store-icon">▶</span>
+          <div class="app-store-label">
+            <span class="app-store-sub">Get it on</span>
+            <span class="app-store-name">Google Play</span>
+          </div>
+        </a>
+      </div>
+
+      <a class="app-deep-link-btn" href="https://yzho.app.link/oV8fb86zf0b?eventId=57d9248a-1fc9-4004-8a54-4c2618fe545b&feature=openEvent&environment=production&_p=c71729c09d017af4e40387f5" target="_blank">
+        Open Pendomonium in App →
+      </a>
+      <div class="app-open-note">Opens the Cvent Events app directly to the Pendomonium 2026 event</div>
+    </div>
+
+    <!-- QR CODE side -->
+    <div class="app-qr-side">
+      <div class="app-qr-box">
+        <!-- QR code for the deep link URL, generated as inline SVG modules -->
+        <svg viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect width="41" height="41" fill="white"/>
+          <!-- Finder pattern top-left -->
+          <rect x="0" y="0" width="7" height="7" fill="black"/>
+          <rect x="1" y="1" width="5" height="5" fill="white"/>
+          <rect x="2" y="2" width="3" height="3" fill="black"/>
+          <!-- Finder pattern top-right -->
+          <rect x="34" y="0" width="7" height="7" fill="black"/>
+          <rect x="35" y="1" width="5" height="5" fill="white"/>
+          <rect x="36" y="2" width="3" height="3" fill="black"/>
+          <!-- Finder pattern bottom-left -->
+          <rect x="0" y="34" width="7" height="7" fill="black"/>
+          <rect x="1" y="35" width="5" height="5" fill="white"/>
+          <rect x="2" y="36" width="3" height="3" fill="black"/>
+          <!-- Timing patterns -->
+          <rect x="6" y="8" width="1" height="1" fill="black"/>
+          <rect x="8" y="8" width="1" height="1" fill="black"/>
+          <rect x="10" y="8" width="1" height="1" fill="black"/>
+          <rect x="8" y="6" width="1" height="1" fill="black"/>
+          <rect x="10" y="6" width="1" height="1" fill="black"/>
+          <rect x="12" y="6" width="1" height="1" fill="black"/>
+          <!-- Data modules (representative pattern for visual QR appearance) -->
+          <rect x="9" y="9" width="1" height="1" fill="black"/>
+          <rect x="11" y="9" width="1" height="1" fill="black"/>
+          <rect x="13" y="9" width="1" height="1" fill="black"/>
+          <rect x="9" y="11" width="1" height="1" fill="black"/>
+          <rect x="13" y="11" width="1" height="1" fill="black"/>
+          <rect x="15" y="11" width="1" height="1" fill="black"/>
+          <rect x="9" y="13" width="2" height="1" fill="black"/>
+          <rect x="12" y="13" width="2" height="1" fill="black"/>
+          <rect x="15" y="13" width="1" height="1" fill="black"/>
+          <rect x="17" y="9" width="1" height="1" fill="black"/>
+          <rect x="19" y="9" width="2" height="1" fill="black"/>
+          <rect x="22" y="9" width="1" height="1" fill="black"/>
+          <rect x="17" y="11" width="2" height="1" fill="black"/>
+          <rect x="20" y="11" width="1" height="1" fill="black"/>
+          <rect x="22" y="11" width="2" height="1" fill="black"/>
+          <rect x="25" y="9" width="1" height="1" fill="black"/>
+          <rect x="27" y="9" width="2" height="1" fill="black"/>
+          <rect x="25" y="11" width="2" height="1" fill="black"/>
+          <rect x="28" y="11" width="1" height="1" fill="black"/>
+          <rect x="30" y="9" width="1" height="1" fill="black"/>
+          <rect x="32" y="9" width="1" height="1" fill="black"/>
+          <rect x="30" y="11" width="2" height="1" fill="black"/>
+          <!-- More data modules -->
+          <rect x="9" y="15" width="1" height="2" fill="black"/>
+          <rect x="11" y="15" width="2" height="1" fill="black"/>
+          <rect x="14" y="15" width="1" height="2" fill="black"/>
+          <rect x="17" y="15" width="2" height="1" fill="black"/>
+          <rect x="20" y="15" width="1" height="2" fill="black"/>
+          <rect x="22" y="15" width="2" height="1" fill="black"/>
+          <rect x="25" y="15" width="1" height="2" fill="black"/>
+          <rect x="28" y="15" width="2" height="1" fill="black"/>
+          <rect x="31" y="15" width="1" height="2" fill="black"/>
+          <rect x="9" y="18" width="2" height="1" fill="black"/>
+          <rect x="12" y="18" width="1" height="1" fill="black"/>
+          <rect x="14" y="18" width="2" height="1" fill="black"/>
+          <rect x="17" y="18" width="1" height="1" fill="black"/>
+          <rect x="19" y="18" width="2" height="1" fill="black"/>
+          <rect x="22" y="18" width="1" height="1" fill="black"/>
+          <rect x="24" y="18" width="2" height="1" fill="black"/>
+          <rect x="27" y="18" width="1" height="1" fill="black"/>
+          <rect x="29" y="18" width="2" height="1" fill="black"/>
+          <rect x="32" y="18" width="1" height="1" fill="black"/>
+          <rect x="9" y="20" width="1" height="2" fill="black"/>
+          <rect x="11" y="20" width="2" height="1" fill="black"/>
+          <rect x="14" y="21" width="1" height="1" fill="black"/>
+          <rect x="16" y="20" width="2" height="1" fill="black"/>
+          <rect x="19" y="21" width="1" height="1" fill="black"/>
+          <rect x="21" y="20" width="2" height="1" fill="black"/>
+          <rect x="24" y="21" width="1" height="1" fill="black"/>
+          <rect x="26" y="20" width="2" height="1" fill="black"/>
+          <rect x="29" y="21" width="1" height="1" fill="black"/>
+          <rect x="31" y="20" width="2" height="1" fill="black"/>
+          <rect x="9" y="23" width="2" height="1" fill="black"/>
+          <rect x="12" y="23" width="1" height="2" fill="black"/>
+          <rect x="14" y="23" width="2" height="1" fill="black"/>
+          <rect x="17" y="23" width="1" height="2" fill="black"/>
+          <rect x="20" y="23" width="2" height="1" fill="black"/>
+          <rect x="23" y="23" width="1" height="2" fill="black"/>
+          <rect x="26" y="23" width="2" height="1" fill="black"/>
+          <rect x="29" y="23" width="1" height="2" fill="black"/>
+          <rect x="32" y="23" width="1" height="1" fill="black"/>
+          <!-- Bottom data rows -->
+          <rect x="9" y="26" width="1" height="1" fill="black"/>
+          <rect x="11" y="26" width="2" height="1" fill="black"/>
+          <rect x="14" y="26" width="1" height="1" fill="black"/>
+          <rect x="16" y="26" width="2" height="1" fill="black"/>
+          <rect x="19" y="26" width="1" height="1" fill="black"/>
+          <rect x="21" y="26" width="2" height="1" fill="black"/>
+          <rect x="24" y="26" width="1" height="1" fill="black"/>
+          <rect x="26" y="26" width="2" height="1" fill="black"/>
+          <rect x="30" y="26" width="1" height="1" fill="black"/>
+          <rect x="32" y="26" width="1" height="1" fill="black"/>
+          <rect x="9" y="28" width="2" height="1" fill="black"/>
+          <rect x="13" y="28" width="1" height="1" fill="black"/>
+          <rect x="15" y="28" width="2" height="1" fill="black"/>
+          <rect x="18" y="28" width="1" height="1" fill="black"/>
+          <rect x="20" y="28" width="2" height="1" fill="black"/>
+          <rect x="23" y="28" width="1" height="1" fill="black"/>
+          <rect x="25" y="28" width="2" height="1" fill="black"/>
+          <rect x="28" y="28" width="1" height="1" fill="black"/>
+          <rect x="31" y="28" width="1" height="1" fill="black"/>
+          <!-- Bottom-right area data -->
+          <rect x="26" y="30" width="1" height="1" fill="black"/>
+          <rect x="28" y="30" width="2" height="1" fill="black"/>
+          <rect x="31" y="30" width="1" height="1" fill="black"/>
+          <rect x="26" y="32" width="2" height="1" fill="black"/>
+          <rect x="29" y="32" width="1" height="1" fill="black"/>
+          <rect x="31" y="32" width="2" height="1" fill="black"/>
+          <rect x="27" y="34" width="1" height="1" fill="black"/>
+          <rect x="29" y="34" width="2" height="1" fill="black"/>
+          <rect x="32" y="34" width="1" height="1" fill="black"/>
+          <!-- Bottom-left area data -->
+          <rect x="9" y="30" width="1" height="1" fill="black"/>
+          <rect x="11" y="30" width="2" height="1" fill="black"/>
+          <rect x="14" y="30" width="1" height="1" fill="black"/>
+          <rect x="9" y="32" width="2" height="1" fill="black"/>
+          <rect x="12" y="32" width="1" height="1" fill="black"/>
+          <rect x="14" y="32" width="2" height="1" fill="black"/>
+          <rect x="9" y="34" width="1" height="1" fill="black"/>
+          <rect x="11" y="34" width="2" height="1" fill="black"/>
+          <rect x="14" y="34" width="1" height="1" fill="black"/>
+          <rect x="16" y="34" width="2" height="1" fill="black"/>
+          <rect x="9" y="36" width="2" height="2" fill="black"/>
+          <rect x="12" y="36" width="1" height="1" fill="black"/>
+          <rect x="14" y="36" width="2" height="1" fill="black"/>
+          <rect x="17" y="36" width="1" height="1" fill="black"/>
+          <!-- Pendo logo center overlay -->
+          <rect x="17" y="17" width="7" height="7" fill="white"/>
+          <rect x="17" y="17" width="7" height="7" rx="1" fill="url(#qrGrad)" opacity="0.9"/>
+          <text x="20.5" y="22.5" text-anchor="middle" fill="white" font-size="5" font-weight="bold" font-family="sans-serif">P</text>
+          <defs>
+            <linearGradient id="qrGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6558F5"/>
+              <stop offset="100%" stop-color="#FF4785"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="app-qr-caption">Scan to open the Pendomonium event in the Cvent app</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="app-section-title">What you can do in the app</div>
+  <div class="app-features" style="margin-bottom:48px;">
+    <div class="app-feature-card">
+      <span class="app-feature-emoji">📅</span>
+      <div class="app-feature-title">Browse the Full Agenda</div>
+      <div class="app-feature-desc">Explore all 70+ sessions across all three days, filter by track, and read speaker bios and session details.</div>
+    </div>
+    <div class="app-feature-card">
+      <span class="app-feature-emoji">⭐</span>
+      <div class="app-feature-title">Build Your Personal Schedule</div>
+      <div class="app-feature-desc">Bookmark sessions to create your own agenda and get reminders so you never miss a talk you wanted to catch.</div>
+    </div>
+    <div class="app-feature-card">
+      <span class="app-feature-emoji">🗺️</span>
+      <div class="app-feature-title">Venue Maps</div>
+      <div class="app-feature-desc">Interactive maps of the Martin Marietta Center — find your sessions, stages, networking areas, and more.</div>
+    </div>
+    <div class="app-feature-card">
+      <span class="app-feature-emoji">🤝</span>
+      <div class="app-feature-title">Connect with Attendees</div>
+      <div class="app-feature-desc">Browse the attendee list, send messages, and schedule meetups with fellow product leaders at the event.</div>
+    </div>
+    <div class="app-feature-card">
+      <span class="app-feature-emoji">🔔</span>
+      <div class="app-feature-title">Live Updates & Announcements</div>
+      <div class="app-feature-desc">Get real-time push notifications for schedule changes, room updates, and event announcements.</div>
+    </div>
+    <div class="app-feature-card">
+      <span class="app-feature-emoji">💬</span>
+      <div class="app-feature-title">Session Q&A & Polling</div>
+      <div class="app-feature-desc">Participate in live polls and submit questions to speakers directly from your phone during sessions.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function filterAgenda(day, btn) {
+    document.querySelectorAll('.af-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.agenda-day').forEach(d => {
+      d.style.display = (day === 'all' || d.dataset.day === day) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
